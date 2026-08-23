@@ -26,4 +26,27 @@ void main() {
     System.out.println("----------------------------------------------------------------------------------------");
     cadastro.informaTotalDeUsuarios(usuarios);
 
+    // Pilhas:
+
+    Deque<String> acoes = new ArrayDeque<>();
+    RegistroAcoes registroAcoes = new RegistroAcoes();
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("Pilhas: ");
+    registroAcoes.registraAcao(acoes, "Usuário cadastrado");
+    registroAcoes.registraAcao(acoes, "Usuário removido");
+    registroAcoes.registraAcao(acoes, "Atendimento iniciado");
+
+    registroAcoes.exibeAcoes(acoes);
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("Exibe ultima acao realizada: ");
+    registroAcoes.exibeUltimaAcao(acoes);
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("Remove ultima acao: ");
+    registroAcoes.removeUltimaAcao(acoes);
+    registroAcoes.exibeAcoes(acoes);
+
+
 }
