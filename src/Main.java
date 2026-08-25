@@ -31,7 +31,7 @@ void main() {
     Deque<String> acoes = new ArrayDeque<>();
     RegistroAcoes registroAcoes = new RegistroAcoes();
 
-    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("------------------------------------------//----------------------------------------------");
     System.out.println("Pilhas: ");
     registroAcoes.registraAcao(acoes, "Usuário cadastrado");
     registroAcoes.registraAcao(acoes, "Usuário removido");
@@ -48,5 +48,30 @@ void main() {
     registroAcoes.removeUltimaAcao(acoes);
     registroAcoes.exibeAcoes(acoes);
 
+    // Filas:
+
+    Queue<String> fila = new ArrayDeque<>();
+    FilaAtendimento atendimento = new FilaAtendimento();
+
+    System.out.println("------------------------------------------//----------------------------------------------");
+    System.out.println("Filas: ");
+    atendimento.entraNaFila(fila, "Cadu");
+    atendimento.entraNaFila(fila, "Duda");
+    atendimento.entraNaFila(fila, "Gabriel");
+    atendimento.entraNaFila(fila, "Sara");
+
+    System.out.println("Fila inicial: ");
+    atendimento.exibeFila(fila);
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("Próximo a ser atendido: ");
+    atendimento.exibeProximoDaFila(fila);
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    atendimento.atendeProximo(fila);
+
+    System.out.println("----------------------------------------------------------------------------------------");
+    System.out.println("Fila atualizada: ");
+    atendimento.exibeFila(fila);
 
 }
